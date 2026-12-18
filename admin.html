@@ -1,3 +1,7 @@
+
+
+تصدير
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,20 +9,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>لوحة الأدمن - Mexmoaz</title>
   <style>
-    * { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
     body {
       font-family: Arial, sans-serif;
       background: #14171b;
       margin: 0;
-      padding: 24px;
+      padding: clamp(12px, 3vw, 24px);
+      overflow-x: hidden;
     }
     .box, .item {
       max-width: 720px;
       margin: 0 auto 16px;
       background: #c0c1c2;
-      padding: 20px;
+      padding: clamp(14px, 3vw, 20px);
       border-radius: 12px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    }
+    .item.pinned {
+      border: 2px solid #eab308;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.25);
     }
     .top-bar {
       display: flex;
@@ -27,6 +40,11 @@
       gap: 10px;
       margin-bottom: 10px;
       flex-wrap: wrap;
+    }
+    .top-bar h2 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      color: #120938;
     }
     .top-bar a {
       text-decoration: none;
@@ -60,6 +78,22 @@
       font-weight: bold;
       cursor: pointer;
     }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pin-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 12px;
+      background: #ca8a04;
+      color: #fff;
+      font-size: 13px;
+    }
+    .pin-btn.active {
+      background: #334155;
+    }
     .del-btn {
       width: auto;
       margin-top: 0;
@@ -67,25 +101,45 @@
       background: #cf222e;
       font-size: 13px;
     }
+    .pin-badge {
+      display: inline-block;
+      background: #eab308;
+      color: #111827;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
     .item-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
+    }
+    .item-top h3 {
+      margin: 0;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      word-break: break-word;
     }
     .content {
       margin-top: 12px;
       line-height: 1.7;
       white-space: pre-line;
+      word-break: break-word;
     }
     iframe, video, img.preview-media {
       width: 100%;
+      max-width: 100%;
+      height: auto;
       max-height: 360px;
       border: 0;
       border-radius: 8px;
       margin-top: 10px;
       background: #000;
       object-fit: cover;
+      display: block;
     }
     .thumb-box {
       margin-top: 10px;
@@ -107,7 +161,7 @@
   <div class="box">
     <div class="top-bar">
       <h2>إضافة محتوى للموقع</h2>
-      <a href="home.html">الذهاب لصفحة الفيديوهات ↗</a>
+      <a href="home2.html">الذهاب لصفحة الفيديوهات ↗</a>
     </div>
 
     <label class="field-label" for="title">العنوان</label>
@@ -260,6 +314,11 @@
       }
     }
 
+    async function togglePin(id) {
+      await togglePinPostInDB(id);
+      await renderAdmin();
+    }
+
     async function deletePost(id) {
       await deletePostFromDB(id);
       await renderAdmin();
@@ -272,20 +331,38 @@
 
       posts.forEach((post) => {
         const div = document.createElement("div");
-        div.className = "item";
+        div.className = post.pinned ? "item pinned" : "item";
 
         const top = document.createElement("div");
         top.className = "item-top";
 
+        const titleWrap = document.createElement("div");
         const h3 = document.createElement("h3");
         h3.textContent = post.title;
+        titleWrap.appendChild(h3);
+
+        if (post.pinned) {
+          const badge = document.createElement("span");
+          badge.className = "pin-badge";
+          badge.textContent = "📌 مثبّت في الأول";
+          titleWrap.appendChild(badge);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const pinBtn = document.createElement("button");
+        pinBtn.className = post.pinned ? "pin-btn active" : "pin-btn";
+        pinBtn.textContent = post.pinned ? "إلغاء التثبيت" : "تثبيت";
+        pinBtn.onclick = () => togglePin(post.id);
 
         const btn = document.createElement("button");
         btn.className = "del-btn";
         btn.textContent = "حذف";
         btn.onclick = () => deletePost(post.id);
 
-        top.append(h3, btn);
+        actions.append(pinBtn, btn);
+        top.append(titleWrap, actions);
         div.appendChild(top);
 
         const body = document.createElement("div");
