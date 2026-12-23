@@ -1,422 +1,989 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta name="monetag" content="78b261202c3723303ac630aa6027bd65">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قناة Mexmoaz - مساحة رقمية للمحتوى الديني التذكيري والمقاطع القصيرة المركّزة.">
+  <meta name="keywords" content="Mexmoaz, محتوى ديني, فيديوهات قصيرة, قرآن, أحاديث, صدقة جارية">
+  <meta name="author" content="Moaz Hasan">
+  <meta name="theme-color" content="#0a192f">
 
-   
+  <title>Mexmoaz | الموقع الرسمي</title>
+  <link rel="icon" href="ميكسات (1).png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-    <meta name="description" content="Mexmoaz is a digital space for religious content, offering short, focused videos that explore themes such as righteous deeds, preparation for the afterlife, and the virtues of ongoing charity and prayer. The channel's simplicity and brevity make it easy to watch and share across various platforms, reaching a wide audience with its message in a relatable and direct manner.">
-    <meta name="keywords" content="Mexmoaz, religious content, short videos, righteous deeds, afterlife preparation, ongoing charity, prayer, Islamic teachings, spiritual growth, digital space">
-    <meta name="author" content="Mexmoaz">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#000129">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mexmoaz - Digital Space for Religious Content">
-    <meta name="twitter:description" content="Mexmoaz is a digital space for religious content, offering short, focused videos that explore themes such as righteous deeds, preparation for the afterlife, and the virtues of ongoing charity and prayer. The channel's simplicity and brevity make it easy to watch and share across various platforms, reaching a wide audience with its message in a relatable and direct manner.">
-    <meta name="twitter:image" content="ميكسات (1).png">
-    <meta property="og:title" content="Mexmoaz - Digital Space for Religious Content">
-    <meta property="og:description" content="Mexmoaz is a digital space for religious content, offering short, focused videos that explore themes such as righteous deeds, preparation for the afterlife, and the virtues of ongoing charity and prayer. The channel's simplicity and brevity make it easy to watch and share across various platforms, reaching a wide audience with its message in a relatable and direct manner.">
-    <meta property="og:image" content="ميكسات (1).png">
-    <meta property="og:url" content="https://moazdevelop.github.io/">
-    <link rel="canonical" href="https://moazdevelop.github.io/">
+  <style>
+    
+    :root {
+      --bg-body: #0a192f;
+      --bg-surface: #112240;
+      --bg-card: #172a46;
+      --primary: #2563eb;
+      --primary-light: #60a5fa;
+      --accent: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(96, 165, 250, 0.2);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
 
-    <title>Mexmoaz</title>
-    <link rel="stylesheet" href="travel.css">
-    <link rel="icon" href="ميكسات (1).png">
+    html.light-mode {
+      --bg-body: #f0f6ff;
+      --bg-surface: #ffffff;
+      --bg-card: #f8fafc;
+      --primary: #2563eb;
+      --primary-light: #1d4ed8;
+      --accent: #0284c7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+      padding-top: 85px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* شريط التنقل */
+    .navbar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px clamp(16px, 5vw, 60px);
+      background: rgba(10, 25, 47, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(96, 165, 250, 0.25);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+ 
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    /* القسم الرئيسي */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(32px, 6vw, 70px) 20px;
+    }
+
+    .hero-text {
+      flex: 1 1 360px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .hero-text p {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--primary-light);
+      color: var(--primary-light);
+    }
+
+    .btn-outline:hover {
+      background: rgba(96, 165, 250, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      flex: 0 1 280px;
+      margin: 0 auto;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 28px;
+      box-shadow: 0 0 40px rgba(37, 99, 235, 0.35);
+      border: 2px solid var(--border);
+      transition: transform 0.35s ease;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.04);
+    }
+
+    /* قسم عن القناة */
+    .section-wrap {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .about-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(24px, 5vw, 48px);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--primary-light);
+      margin-bottom: 10px;
+    }
+
+    .about-intro {
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 30px;
+      font-size: 1.05rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-6px);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .feature-item h3 {
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .feature-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* الإحصائيات */
+    .stats-section {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .stat-card {
+      flex: 1 1 220px;
+      background: linear-gradient(145deg, #1d4ed8, #1e3a8a);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .counter {
+      display: block;
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-card h3 {
+      color: #bfdbfe;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* شريط البحث والتصفية */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--primary-light);
+    }
+
+    .salawat-banner {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    #searchInput {
+      flex: 1 1 260px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* شبكة الفيديوهات */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .video-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary-light);
+    }
+
+    .thumb-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #020617;
+    }
+
+    .thumb-wrapper img,
+    .dynamic-video,
+    .dynamic-iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .video-card:hover .thumb-wrapper img {
+      transform: scale(1.06);
+    }
+
+    .views-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(10, 25, 47, 0.85);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.3);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-body h3 {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .watch-btn {
+      color: var(--primary-light);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* الأحاديث */
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 48px 0 32px;
+    }
+
+    .hadith-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .hadith-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hadith-card h3 {
+      color: var(--primary-light);
+      margin-bottom: 10px;
+    }
+
+    .hadith-card p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .pinned-card {
+      border: 2px solid #eab308 !important;
+    }
+
+    .pin-badge-home {
+      display: inline-block;
+      background: #eab308;
+      color: #111827;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* الفوتر */
+    .footer {
+      margin-top: 60px;
+      padding: 36px 20px;
+      text-align: center;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer h4 {
+      color: var(--primary-light);
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .whatsapp-btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* الأزرار العائمة */
+    #back-to-top,
+    #theme-toggle {
+      position: fixed;
+      bottom: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease, transform 0.25s ease;
+      z-index: 999;
+    }
+
+    #theme-toggle {
+      right: 24px;
+      background: #1e3a8a;
+      color: #ffffff;
+    }
+
+    #back-to-top {
+      left: 24px;
+      background: var(--primary);
+      color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #theme-toggle:hover,
+    #back-to-top:hover {
+      transform: translateY(-3px) scale(1.06);
+    }
+ 
+    .service-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .service-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--primary-light);
+      display: inline-block;
+    }
+    .service-grid {
+         background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-right: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      gap: 12px;
+      margin: 0 auto;
+      padding: 20px;
+      transition: .7s;
+     
+
+    }
+    .service-grid:hover{
+     transition: .7s;
+
+     
+    }
+    .service-grid img {
+      width: 85%;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+      border: 1px solid var(--border);
+    }
+    .service-grid img:hover {
+      transform:scale(1.04);
+    }
+
+  </style>
 </head>
 <body>
-    <header>
-        <div class="d">
-            <span class="1">☾</span>
-            <span class="2">Mexmoaz</span>
+  <header class="navbar" id="home">
+    <div class="brand">
+      <span>☾</span>
+      <span>Mexmoaz</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#stats">الإحصائيات</a>
+      <a href="#videos">الفيديوهات</a>
+      
+      <a href="#service">خدماتنا</a>
+      <a href="#hadith-section">أحاديث شريفة</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="hero">
+      <div class="hero-text " >
+        <span class="badge">✨ محتوى ديني هادف</span>
+        <h1>من هو Mexmoaz؟</h1>
+        <p>
+          مساحة رقمية خفيفة للمحتوى الديني التذكيري، تعتمد على مقاطع قصيرة مركّزة تعالج معاني العمل الصالح，
+          والاستعداد للآخرة، وفضل الصدقة الجارية والدعاء، بأسلوب بسيط يسهل مشاهدته ومشاركته.
+        </p>
+        <div class="hero-actions">
+          <a href="#videos" class="btn btn-primary">تصفح الفيديوهات والأحاديث ↗</a>
+          <a href="#about" class="btn btn-outline">عن القناة</a>
         </div>
-     
-    </header>
+      </div>
+      <div class="hero-image">
+        <img src="ميكسات (1).png" alt="شعار Mexmoaz">
+      </div>
+    </section>
 
-    <main class="main">
-        <br><br><br><br><br><br><br>
+    <!-- عن القناة -->
+    <section class="section-wrap" id="about">
+      <div class="about-card">
+        <h2>عن قناة Mexmoaz</h2>
+        <p class="about-intro">هنا نلتقي لنرتقي! مساحتك الخاصة التي تجمع بين روحانيات الدين الحنيف وتنوع الحياة المعاصرة.</p>
+        <div class="features-grid">
+          <div class="feature-item">
+            <span class="feature-icon">🕋</span>
+            <h3>محتوى ديني مبسط</h3>
+            <p>خواطر إيمانية، تدبر آيات، وقصص نبوية تلهم حياتك اليومية.</p>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">💡</span>
+            <h3>جرعة متنوعة</h3>
+            <p>تطوير ذات، نصائح حياتية، ومواضيع عامة تهم كل شاب ومتابع.</p>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🌱</span>
+            <h3>إيجابية وأمل</h3>
+            <p>أفكار تساعدك تبني نسخة أفضل من نفسك وتنشر الخير.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <section class="ooo">
-            <div class="texthero">
-                <h1 id="home">من Mexmoaz? 😇</h1>
-                <p>تبرز قناة Mexmoaz كمساحة رقمية خفيفة للمحتوى الديني التذكيري، حيث تعتمد على مقاطع قصيرة مركّزة تعالج معاني مثل العمل الصالح، والاستعداد للآخرة، وفضل الصدقة الجارية والدعاء. ما يميّز القناة هو بساطة الفكرة وقِصر مدة المقاطع، مما يجعلها سهلة المشاهدة وإعادة النشر عبر المنصات المختلفة، لتصل رسالتها إلى أكبر عدد من المتابعين بأسلوب قريب ومباشر.</p>
-                <form action="home2.html" target="_blank">
-                    <button type="submit">Get</button>
-                </form>
-            </div>
-            <div class="www">
-                <img src="ميكسات (1).png" alt="Mexmoaz">
-            </div>
-        </section>
+    <!-- الإحصائيات -->
+    <section class="stats-section" id="stats">
+      <div class="stat-card">
+        <span class="counter" data-target="2900" data-prefix="+">0</span>
+        <h3>مشترك</h3>
+      </div>
+      <div class="stat-card">
+        <span class="counter" data-target="650" data-prefix="+">0</span>
+        <h3>فيديو ومقطع</h3>
+      </div>
+    </section>
 
-        <hr>
-        <br><br><br><br><br><br>
+    <!-- مكتبة الفيديوهات والأحاديث -->
+    <section class="section-wrap" id="videos">
+      <div class="section-header">
+        <h2>مكتبة الفيديوهات والأحاديث</h2>
+        <div class="salawat-banner">صَلِّ على الحبيب ﷺ قبل ما تبدأ</div>
+      </div>
 
-        <section class="zzzz">
-            <div class="about2">
-                <h2 id="about">about</h2>
-                <p>مرحباً بكم في قناة mexmoaz ✨
+      <!-- شريط البحث والتصفية -->
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="ابحث عن فيديو أو حديث..." oninput="filterContent()">
+        <div class="filter-pills">
+          <button class="pill active" onclick="setFilter('all', this)">الكل</button>
+          <button class="pill" onclick="setFilter('media', this)">فيديوهات وصور</button>
+          <button class="pill" onclick="setFilter('article', this)">أحاديث ومقالات</button>
+        </div>
+      </div>
 
-هنا نلتقي لنرتقي! قناتنا هي مساحتك الخاصة التي تجمع بين روحانيات الدين الحنيف وتنوع الحياة المعاصرة. <br> نسعى لتقديم محتوى يغذي العقل والروح معاً.
+      <!-- شبكة الفيديوهات -->
+      <div class="videos-grid" id="media-container">
+        <span id="static-videos-start" style="display:none;"></span>
 
-ماذا تجد في قناتنا؟
+        <a class="video-card filterable" data-category="media" data-title="كل نفس ذائقة الموت" href="https://youtube.com/shorts/WD2lsgsU6zI" target="_blank" rel="noopener noreferrer">
+          <div class="thumb-wrapper">
+            <img src="كل نفس زائقة الموت.png" alt="كل نفس ذائقة الموت">
+            <span class="views-badge">👁 +30k مشاهدة</span>
+          </div>
+          <div class="card-body">
+            <h3>كل نفس ذائقة الموت</h3>
+            <span class="watch-btn">مشاهدة على يوتيوب ↗</span>
+          </div>
+        </a>
 
-🕋 محتوى ديني مبسط: خواطر إيمانية، تدبر آيات، وقصص نبوية تلهم حياتك اليومية. <br>
+        <a class="video-card filterable" data-category="media" data-title="الشيخ سيد سعيد رحمه الله" href="https://youtube.com/shorts/TRw0b8LdTBI" target="_blank" rel="noopener noreferrer">
+          <div class="thumb-wrapper">
+            <img src="كل نفس زائقة الموت (2).png" alt="الشيخ سيد سعيد رحمه الله">
+            <span class="views-badge">👁 +8k مشاهدة</span>
+          </div>
+          <div class="card-body">
+            <h3>الشيخ سيد سعيد رحمه الله</h3>
+            <span class="watch-btn">مشاهدة على يوتيوب ↗</span>
+          </div>
+        </a>
 
-💡 جرعة متنوعة: تطوير ذات، نصائح حياتية، ومواضيع عامة تهم كل شاب ومتابع. <br>
+        <a class="video-card filterable" data-category="media" data-title="سورة المؤمنون اسلام صبحي" href="https://youtube.com/shorts/kmpZHuP2E7M" target="_blank" rel="noopener noreferrer">
+          <div class="thumb-wrapper">
+            <img src="كل نفس زائقة الموت (1).png" alt="سورة المؤمنون">
+            <span class="views-badge">👁 +10k مشاهدة</span>
+          </div>
+          <div class="card-body">
+            <h3>سورة المؤمنون - القارئ إسلام صبحي</h3>
+            <span class="watch-btn">مشاهدة على يوتيوب ↗</span>
+          </div>
+        </a>
+      </div>
 
-🌱 إيجابية وأمل نشر: أفكار تساعدك تبني نسخة أفضل من نفسك. <br>
-
-اشترك الآن وانضم لعائلتنا، ولنجعل من "mexmoaz" خطوتنا معاً نحو حياة أكثر وعياً وإيماناً. ❤️ <br></p>
-            </div>
-        </section>
-
-        <div class="min" id="serves">
-            <div class="sups">
-                <span class="counter" id="counter" data-target="2900" data-prefix="+">0</span>
-                <h2>More subs +</h2>
-            </div>
-            <div class="video">
-                <span class="counter" id="counter2" data-target="650" data-prefix="+">0</span>
-                <h2>More Videos</h2>
-            </div>
+      <hr class="divider" id="hadith-section">
+       <section class="service" id="service">
+        <div class="service-header">
+          <h2>اهم خدماتنا</h2>
+        </div>
+        <div class="service-grid" id="dynamic-service-container">
+          <img src="Gemini_Generated_Image_25b656ad739e1138.jpeg" alt="خدمة 1">
+          <h3>صفحة هبوط لقناة Mexmoaz</h3>
+          <p>صفحة هبوط بسيطة تعرض محتوى القناة وروابطها، مع إمكانية إضافة مقاطع فيديو وأحاديث دينيه.</p>
         </div>
 
-        <div class="boxs">
-            <div class="box1" id="static-videos-start">
-                <p>كل نفس زائقة الموت</p>
-                <h2>+30k</h2>
-                <a href="https://youtube.com/shorts/WD2lsgsU6zI?si=T-QGXFe6P_sXWoIg.com" target="_blank" rel="noopener noreferrer">
-                    <img src="كل نفس زائقة الموت.png" alt="video 1">
-                </a>
-            </div>
-            <div class="box2">
-                <h2>+8k</h2>
-                <p>شيخ سيد سعيد رحمه الله</p>
-                <a href="https://youtube.com/shorts/TRw0b8LdTBI?si=mgfz9sp6GhwzHVGZ" target="_blank" rel="noopener noreferrer">
-                    <img src="كل نفس زائقة الموت (2).png" alt="video 2">
-                </a>
-            </div>
-            <div class="box3">
-                <h2>+10k</h2>
-                <p>سورة المؤمنون</p>
-                <a href="https://youtube.com/shorts/kmpZHuP2E7M?si=KrIpqMBTe9Q8ULxV" target="_blank" rel="noopener noreferrer">
-                    <img src="كل نفس زائقة الموت (1).png" alt="video 3">
-                </a>
-            </div>
-        </div>
-    </main>
+       </section>
+       <br><br><br><br>
+      <!-- قسم الأحاديث -->
+      <div class="section-header">
+        <h2>أحاديث شريفة</h2>
+      </div>
+      <div class="hadith-grid" id="hadith-container">
+        <article class="hadith-card filterable" data-category="article" data-title="حلاوة الايمان أنس بن مالك">
+          <h3>حديث شريف</h3>
+          <p>عن أنس بن مالك، عن النَّبِيّ ﷺ قال: «ثَلاثٌ مَن كُنَّ فيه وجَدَ حَلاوَةَ الإيمانِ: أنْ يَكونَ اللَّهُ ورَسولُهُ أحَبَّ إلَيْهِ ممَّا سِواهُما، وأَنْ يُحِبَّ المَرْءَ لا يُحِبُّهُ إلَّا لِلَّهِ، وأَنْ يَكْرَهَ أنْ يَعُودَ في الكُفْرِ كما يَكْرَهُ أنْ يُقْذَفَ في النَّارِ.» متفق عليه</p>
+        </article>
 
-    <footer id="contact">
-        <h4>development by Moaz hasan</h4>
-        <a href="https://whatsapp.com/channel/0029VbEXBieBPzjSD7mxHL3M" target="_blank" rel="noopener noreferrer">Join our WhatsApp channel</a>
-        <p>&copy; 2027 Mexmoaz. All rights reserved.</p>
-    </footer>
+        <article class="hadith-card filterable" data-category="article" data-title="عليكم بالصدق عبد الله بن مسعود">
+          <h3>حديث شريف</h3>
+          <p>عن عبد الله بن مسعود، قال: قال رسول الله ﷺ: «عليكم بالصدق، فإنَّ الصِّدْقَ يَهْدِي إلى البِرِّ، وإنَّ البِرَّ يَهْدِي إلى الجَنَّةِ، وما يزال الرجل يصدق ويتحرى الصدق حتى يكتب عند الله صِدِّيقًا. وإياكم والكذب، فإنَّ الكَذِبَ يَهْدِي إلى الفُجُورِ، وإنَّ الفُجُورَ يَهْدِي إلى النَّارِ، وما يزال الرَّجُلُ يَكْذِبُ ويتحرى الكذب حتَّى يُكْتَبَ عِنْدَ اللَّهِ كَذَّابًا.» متفق عليه</p>
+        </article>
 
-    <script>
-        const counters = document.querySelectorAll('.counter');
+        <span id="dynamic-hadith-anchor" style="display:none;"></span>
+      </div>
+    </section>
+  </main>
 
-        counters.forEach((counter) => {
-            const target = Number(counter.dataset.target) || 0;
-            const prefix = counter.dataset.prefix || '';
-            const suffix = counter.dataset.suffix || '';
-            const duration = 2500;
-            let startTime = null;
+  <footer class="footer">
+    <h4>تطوير: Moaz Hasan</h4>
+    <a class="whatsapp-btn" href="https://whatsapp.com/channel/0029VbEXBieBPzjSD7mxHL3M" target="_blank" rel="noopener noreferrer">
+      انضم إلى قناة الواتساب ↗
+    </a>
+    <p>&copy; 2026 Mexmoaz. جميع الحقوق محفوظة.</p>
+  </footer>
 
-            function formatNumber(val) {
-                return `${prefix}${val.toLocaleString()}${suffix}`;
+  <!-- الأزرار العائمة -->
+  <button id="theme-toggle" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع">☀️</button>
+  <button id="back-to-top" title="العودة للأعلى" aria-label="العودة للأعلى">↑</button>
+
+  <script src="storage.js"></script>
+  <script>
+    // 1. تبديل الوضع الليلي / النهاري
+    const themeBtn = document.getElementById('theme-toggle');
+    if (localStorage.getItem('site-theme') === 'light') {
+      document.documentElement.classList.add('light-mode');
+      themeBtn.textContent = '🌙';
+    }
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('light-mode');
+      const isLight = document.documentElement.classList.contains('light-mode');
+      localStorage.setItem('site-theme', isLight ? 'light' : 'dark');
+      themeBtn.textContent = isLight ? '🌙' : '☀️';
+    });
+
+    // 2. زر العودة للأعلى
+    const topBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      topBtn.classList.toggle('show', window.scrollY > 300);
+    });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // 3. عدادات الإحصائيات المتحركة
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach((counter) => {
+      const target = Number(counter.dataset.target) || 0;
+      const prefix = counter.dataset.prefix || '';
+      const duration = 2000;
+      let startTime = null;
+
+      function updateCounter(currentTime) {
+        if (!startTime) startTime = currentTime;
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = `${prefix}${Math.floor(eased * target).toLocaleString()}`;
+        if (progress < 1) requestAnimationFrame(updateCounter);
+        else counter.textContent = `${prefix}${target.toLocaleString()}`;
+      }
+      requestAnimationFrame(updateCounter);
+    });
+
+    // 4. البحث والتصفية
+    let currentFilter = 'all';
+    function setFilter(category, btn) {
+      currentFilter = category;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      filterContent();
+    }
+
+    function filterContent() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.querySelectorAll('.filterable').forEach(el => {
+        const matchCat = currentFilter === 'all' || el.dataset.category === currentFilter;
+        const text = (el.dataset.title || el.textContent).toLowerCase();
+        const matchText = !q || text.includes(q);
+        el.style.display = (matchCat && matchText) ? '' : 'none';
+      });
+    }
+
+    // 5. جلب منشورات الأدمن من storage.js إن وُجد
+    function extractYTId(url) {
+      const m1 = url.match(/youtube\.com\/watch\?v=([^&]+)/);
+      if (m1) return m1[1];
+      const m2 = url.match(/youtu\.be\/([^?&]+)/);
+      if (m2) return m2[1];
+      const m3 = url.match(/youtube\.com\/shorts\/([^?&]+)/);
+      if (m3) return m3[1];
+      return null;
+    }
+
+    function getYT(url) {
+      const id = extractYTId(url);
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+
+    function getDefaultYTThumb(url) {
+      const id = extractYTId(url);
+      return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
+    }
+
+    async function renderAdminPosts() {
+      if (typeof getAllPostsFromDB !== 'function') return;
+      const mediaContainer = document.getElementById("media-container");
+      const mediaAnchor = document.getElementById("static-videos-start");
+      const hadithContainer = document.getElementById("hadith-container");
+      const hadithAnchor = document.getElementById("dynamic-hadith-anchor");
+      const posts = await getAllPostsFromDB();
+
+      posts.slice().reverse().forEach((post) => {
+        const isArticle = post.type === "article";
+        const card = document.createElement("article");
+        card.className = (isArticle ? "hadith-card" : "video-card") + " filterable";
+        card.dataset.category = isArticle ? "article" : "media";
+        card.dataset.title = post.title || "";
+
+        if (post.pinned) {
+          card.classList.add("pinned-card");
+          const pinBadge = document.createElement("span");
+          pinBadge.className = "pin-badge-home";
+          pinBadge.textContent = "📌 منشور مثبّت";
+          card.appendChild(pinBadge);
+        }
+
+        if (isArticle) {
+          const h3 = document.createElement("h3");
+          h3.textContent = post.title;
+          card.appendChild(h3);
+
+          const textEl = document.createElement("p");
+          textEl.textContent = post.content;
+          card.appendChild(textEl);
+
+          hadithContainer.insertBefore(card, hadithAnchor);
+          return;
+        }
+
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "thumb-wrapper";
+
+        if (post.type === "local_video" && post.fileBlob) {
+          const video = document.createElement("video");
+          video.className = "dynamic-video";
+          video.src = URL.createObjectURL(post.fileBlob);
+          video.controls = true;
+          thumbWrap.appendChild(video);
+        } else if (post.type === "local_image" && post.imageBlob) {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(post.imageBlob);
+          img.alt = post.title;
+          thumbWrap.appendChild(img);
+        } else if (post.type === "video") {
+          const embed = getYT(post.content);
+          if (embed) {
+            const iframe = document.createElement("iframe");
+            iframe.className = "dynamic-iframe";
+            iframe.src = embed;
+            iframe.allowFullscreen = true;
+            thumbWrap.appendChild(iframe);
+          } else {
+            const thumbSrc = post.thumbBlob
+              ? URL.createObjectURL(post.thumbBlob)
+              : (post.thumbUrl || getDefaultYTThumb(post.content));
+            if (thumbSrc) {
+              const link = document.createElement("a");
+              link.href = post.content;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              const thumbImg = document.createElement("img");
+              thumbImg.src = thumbSrc;
+              thumbImg.alt = post.title;
+              link.appendChild(thumbImg);
+              thumbWrap.appendChild(link);
             }
-
-            counter.textContent = formatNumber(0);
-
-            function updateCounter(currentTime) {
-                if (!startTime) startTime = currentTime;
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-
-                const easedProgress = 1 - Math.pow(1 - progress, 3);
-                const currentValue = Math.floor(easedProgress * target);
-
-                counter.textContent = formatNumber(currentValue);
-
-                if (progress < 1) {
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    counter.textContent = formatNumber(target);
-                    counter.classList.add('done');
-                }
-            }
-
-            requestAnimationFrame(updateCounter);
-        });
-    </script>
-
-    <style>
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+          }
         }
+        card.appendChild(thumbWrap);
 
-        body {
-            text-decoration: none;
-            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-            color: #788adf;
-            background-color: #000129;
-            overflow-x: hidden;
-        }
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const titleEl = document.createElement("h3");
+        titleEl.textContent = post.title;
+        body.appendChild(titleEl);
 
-        img,
-        video {
-            max-width: 100%;
-            height: auto;
-            display: block;
+        if (post.type === "video" && post.content) {
+          const a = document.createElement("a");
+          a.className = "watch-btn";
+          a.href = post.content;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "مشاهدة الفيديو ↗";
+          body.appendChild(a);
         }
+        card.appendChild(body);
 
-        h1 {
-            font-size: clamp(1.6rem, 4vw, 3rem);
-        }
+        mediaContainer.insertBefore(card, mediaAnchor);
+      });
+    }
 
-        header {
-            display: flex;
-            padding: 15px;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            background-color: rgb(10, 94, 219);
-            border-radius: 15px;
-            z-index: 1000;
-            filter: drop-shadow(1px 1px 20px rgb(33, 37, 33));
-            position: fixed;
-            top: 0;
-            right: 0;
-            left: 0;
-            width: 100%;
-            text-transform: uppercase;
-        }
-
-        header span {
-            font-size: clamp(1.2rem, 2.5vw, 2rem);
-            padding: 6px;
-        }
-
-        .e {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .n {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .e a {
-            color: #020513;
-            text-align: center;
-            text-decoration: none;
-            padding: 8px 12px;
-            transition: 0.5s;
-        }
-
-        .e a:hover {
-            color: #788adf;
-            background-color: #000129;
-            border-radius: 20px;
-        }
-
-        .ooo {
-            border-radius: 20px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-            align-items: center;
-            gap: 30px;
-            padding: clamp(20px, 5vw, 50px);
-        }
-
-        .texthero {
-            flex: 1 1 320px;
-            max-width: 700px;
-            color: #788adf;
-        }
-
-        .texthero button {
-            margin-top: 16px;
-            background-color: darkred;
-            color: #ffffff;
-            border: none;
-            padding: 8px 18px;
-            font-size: 20px;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: 0.5s;
-        }
-
-        .texthero button:hover {
-            background-color: cornflowerblue;
-            color: black;
-        }
-
-        .ooo p {
-            font-size: clamp(1.05rem, 2.2vw, 1.85rem);
-            line-height: 1.6;
-            color: rgb(147, 178, 255);
-        }
-
-        .www img {
-            width: clamp(140px, 30vw, 220px);
-            border-radius: 30px;
-            filter: drop-shadow(1px 1px 20px green);
-            transition: 0.5s;
-        }
-
-        .www img:hover {
-            transform: scale(1.08);
-        }
-
-        .zzzz {
-            text-align: center;
-            padding: clamp(16px, 4vw, 30px);
-            font-size: 15px;
-            border-radius: 20px;
-            background-color: #fff;
-            transition: 0.5s;
-        }
-
-        .zzzz h2 {
-            padding: 15px;
-        }
-
-        .zzzz p {
-            padding: 12px;
-            font-size: clamp(1rem, 1.5vw, 1.2rem);
-            line-height: 1.8;
-            color: rgb(0, 38, 255);
-        }
-
-        .zzzz:hover {
-            filter: drop-shadow(1px 1px 20px rgb(5, 7, 37));
-        }
-
-        .about2 {
-            background-color: rgb(209, 206, 206);
-            border-radius: 20px;
-            text-align: center;
-            padding: 16px;
-            transition: 0.5s;
-        }
-
-        .about2:hover {
-            transform: translateY(-8px);
-        }
-
-        .min {
-            display: flex;
-            justify-content: center;
-            align-items: stretch;
-            text-align: center;
-            padding: clamp(20px, 4vw, 50px);
-            gap: 20px;
-            flex-wrap: wrap;
-            border-radius: 20px;
-        }
-
-        .sups,
-        .video {
-            background-color: rgb(209, 206, 206);
-            border-radius: 20px;
-            text-align: center;
-            flex: 1 1 220px;
-            max-width: 280px;
-            min-height: 130px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            transition: 0.5s;
-        }
-
-        .sups:hover,
-        .video:hover {
-            transform: translateY(-8px);
-        }
-
-        .counter {
-            font-size: clamp(1.8rem, 4vw, 2.8rem);
-            font-weight: bold;
-            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-            transition: transform 0.25s ease;
-        }
-
-        .counter.done {
-            transform: scale(1.06);
-        }
-
-        #counter {
-            color: #0c0102;
-        }
-
-        #counter2 {
-            color: #f00d18;
-        }
-
-        .boxs {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.25rem;
-            padding: clamp(16px, 4vw, 50px);
-            border-radius: 20px;
-        }
-
-        p {
-            font-size: 20px;
-            color: #370df0;
-            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-        }
-
-        .box1, .box2, .box3, .box4, .box5 {
-            background-color: #ffffff;
-            border: 1px solid #d0d7de;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease, filter 0.3s ease;
-            width: 100%;
-        }
-
-        .box1 img, .box2 img, .box3 img {
-            border-radius: 20px;
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            background-color: #370df0;
-            margin-top: 10px;
-        }
-
-        .box1:hover, .box2:hover, .box3:hover {
-            transform: translateY(-10px);
-            filter: drop-shadow(1px 1px 20px rgb(230, 225, 238));
-        }
-
-        @media (max-width: 768px) {
-            .sidebar {
-                display: none;
-            }
-        }
-    </style>
+    renderAdminPosts();
+  </script>
 </body>
 </html>
