@@ -204,11 +204,19 @@
       box-shadow: 0 0 40px rgba(37, 99, 235, 0.35);
       border: 2px solid var(--border);
       transition: transform 0.35s ease;
+       animation: shake 1.2s ease-in-out infinite;
     }
 
     .hero-image img:hover {
       transform: scale(1.04);
     }
+    @keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    20%      { transform: translateX(-3px) rotate(-2deg); }
+    40%      { transform: translateX(3px) rotate(2deg); }
+    60%      { transform: translateX(-4px) rotate(-1deg); }
+    80%      { transform: translateX(4px) rotate(1deg); }
+}
 
     /* قسم عن القناة */
     .section-wrap {
